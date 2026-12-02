@@ -3,12 +3,13 @@ EU Withdrawal Button -- changelog
 
 v1.1.3
 ------
-Released 2026-11-11.
+Released 2026-12-02.
 
 - readme.html is replaced by README.md. The ReadMe button in Plugin
   Manager opens it inside the admin, for superusers only, in its own
   window; it is no longer a public file under zc_plugins/.
 - Nothing changes on the storefront or in the settings.
+- The author is listed as myZenCartZone.com (dbltoe).
 
 v1.1.2
 ------
