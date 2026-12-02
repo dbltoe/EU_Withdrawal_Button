@@ -96,7 +96,7 @@ return [
         . 'and an emailed acknowledgment with the statement and its date and time. Works for guests, matches the order, '
         . 'and lists every withdrawal under Customers > Withdrawals.'
         . $euwLinks,
-    'pluginAuthor' => 'My Zen Cart Host (dbltoe)',
+    'pluginAuthor' => 'myZenCartZone.com (dbltoe)',
     // Plugins Library id. 0 until the Library assigns one (submissions are on
     // hold); it must be set before the first store installs from the Library.
     'pluginId' => 0,

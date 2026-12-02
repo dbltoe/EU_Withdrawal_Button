@@ -1,6 +1,6 @@
 # EU Withdrawal Button
 
-Version 1.1.3 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by My Zen Cart Host (dbltoe)
+Version 1.1.3 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by myZenCartZone.com (dbltoe)
 
 The withdrawal button EU law requires of online stores from 19 June 2026 (Article 11a of the EU Consumer Rights Directive), for Zen Cart: an encapsulated plugin, with no core or template files changed.
 
