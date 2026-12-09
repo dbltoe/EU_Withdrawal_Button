@@ -537,6 +537,21 @@ class EuWithdrawalCore
      */
     public static $cssInHead = false;
 
+    /**
+     * The name of a placement a store adds with NOTIFY_EU_WITHDRAWAL_BUTTON,
+     * as it goes into the wrapper's class and id: lower case, a-z 0-9 _ -.
+     * 'footer' and 'end' are the plugin's own two, so those (and an empty
+     * name) become 'extra'.
+     *
+     * @param mixed $label
+     */
+    public static function placementLabel($label): string
+    {
+        $label = is_scalar($label) ? strtolower(trim((string)$label)) : '';
+        $label = trim((string)preg_replace('/[^a-z0-9_-]+/', '-', $label), '-');
+        return $label === '' || $label === 'footer' || $label === 'end' ? 'extra' : $label;
+    }
+
     /** The footer button's rules. */
     public static function buttonCss(): string
     {
@@ -580,8 +595,8 @@ class EuWithdrawalCore
      */
     public static function buttonHtml(string $href, string $label, string $where, bool $withStyle = true): string
     {
-        $where = $where === 'end' ? 'end' : 'footer';
-        $html = ($withStyle ? '<style>' . self::buttonCss() . '</style>' : '')
+        $where = in_array($where, ['end', 'footer'], true) ? $where : self::placementLabel($where);
+        $html =($withStyle ? '<style>' . self::buttonCss() . '</style>' : '')
             . '<div class="euw-wrap euw-' . $where . '" id="euw-withdrawal-' . $where . '">'
             . '<a class="euw-btn" href="' . $href . '">' . self::esc($label) . '</a>'
             . '</div>';

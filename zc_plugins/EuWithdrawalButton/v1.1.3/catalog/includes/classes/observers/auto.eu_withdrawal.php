@@ -53,6 +53,7 @@ class zcObserverEuWithdrawal extends base
             'NOTIFY_FOOTER_END',
             'NOTIFY_EMAIL_DETERMINING_EMAIL_FORMAT',
             'NOTIFY_ORDER_INVOICE_CONTENT_READY_TO_SEND',
+            'NOTIFY_EU_WITHDRAWAL_BUTTON',
         ]);
     }
 
@@ -68,6 +69,33 @@ class zcObserverEuWithdrawal extends base
             EuWithdrawalCore::mailFormat($p2, $p3);
         } elseif ($eventID === 'NOTIFY_ORDER_INVOICE_CONTENT_READY_TO_SEND') {
             $this->addOrderEmailLink($class, is_array($p1) ? (int)($p1['zf_insert_id'] ?? 0) : 0, $p2, $p3);
+        } elseif ($eventID === 'NOTIFY_EU_WITHDRAWAL_BUTTON') {
+            $this->renderAt(is_array($p1) ? $p1 : []);
+        }
+    }
+
+    /**
+     * The button where a store's own template asks for it, by firing
+     * NOTIFY_EU_WITHDRAWAL_BUTTON with ['label' => 'sidebar'] (docs/CUSTOMIZING.md,
+     * "The button somewhere else").
+     *
+     * 'label' names the placement (the wrapper gets class euw-<label> and id
+     * euw-withdrawal-<label>). By default this takes the place of the footer
+     * button; pass 'shown' => false to have the footer button as well. The
+     * same rules decide whether it shows at all (the plugin switched on, the
+     * country setting, never on the withdrawal page itself).
+     *
+     * @param array $params
+     */
+    protected function renderAt(array $params): void
+    {
+        $html = $this->buttonFor(EuWithdrawalCore::placementLabel($params['label'] ?? ''));
+        if ($html === '') {
+            return;
+        }
+        echo $html;
+        if (($params['shown'] ?? true) !== false) {
+            $this->shown = true;
         }
     }
 

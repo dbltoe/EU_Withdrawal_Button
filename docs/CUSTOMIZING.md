@@ -28,10 +28,30 @@ The footer button's markup and style come from `EuWithdrawalCore::buttonHtml()`.
 
 | Notifier | Where | Why |
 |---|---|---|
+| `NOTIFY_HTML_HEAD_END` | inside `<head>` (every version) | the button's and the withdrawal page's style rules; on a template that doesn't fire it, each brings its own |
 | `NOTIFY_FOOTER_AFTER_NAVSUPP` | footer, under its links (2.1.0+) | the button inside the footer |
 | `NOTIFY_FOOTER_END` | just before `</body>` (every version) | the button where the first hook doesn't fire |
 | `NOTIFY_EMAIL_DETERMINING_EMAIL_FORMAT` | `zen_mail()` | HTML for a guest's acknowledgment |
 | `NOTIFY_ORDER_INVOICE_CONTENT_READY_TO_SEND` | `order.php`, the order confirmation email (same arguments 1.5.8 to 3.0.0) | the withdrawal link: text before the disclaimer, HTML in `$EMAIL_ORDER_MESSAGE` |
+| `NOTIFY_EU_WITHDRAWAL_BUTTON` | wherever your own template fires it | the button in a place of your own (see below) |
+
+## The button somewhere else
+
+To show the button in a place of your own, fire this notifier in your template where the button should appear:
+
+```php
+$zco_notifier->notify('NOTIFY_EU_WITHDRAWAL_BUTTON', ['label' => 'sidebar']);
+```
+
+`label` names the placement: lower-case letters, digits, `_` and `-`. The button's wrapper gets the class `euw-<label>` and the id `euw-withdrawal-<label>`, so give each placement its own label. `footer` and `end` are the plugin's own two and become `extra`.
+
+A placement of your own takes the place of the footer button. To have both, add `'shown' => false`:
+
+```php
+$zco_notifier->notify('NOTIFY_EU_WITHDRAWAL_BUTTON', ['label' => 'sidebar', 'shown' => false]);
+```
+
+The same rules as the footer button decide whether it shows at all: the plugin switched on, the country setting, and never on the withdrawal page itself. Fire it above the footer; a placement below it can't take the footer button's place, because that one is already out.
 
 The emails go through `zen_mail()` with the modules `eu_withdrawal_ack` and `eu_withdrawal_notice`, so other email hooks (and Preview Email Pro's templates) can tell them apart.
 
