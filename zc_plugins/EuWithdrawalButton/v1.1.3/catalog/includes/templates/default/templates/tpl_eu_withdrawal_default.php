@@ -22,23 +22,7 @@ $euwAudience = trim(EuWithdrawalCore::setting('EU_WITHDRAWAL_AUDIENCE_NOTE', '')
 $euwExtra = isset($euwExtra) && is_array($euwExtra) ? $euwExtra : [];
 $euwItemsShown = EuWithdrawalCore::combineItems($euwExtra['items_lines'] ?? [], (string)$euwForm['items']);
 ?>
-<style>
-#euWithdrawal .euw-field{margin:0 0 14px}
-#euWithdrawal .euw-field label,#euWithdrawal .euw-legend{display:block;font-weight:700;margin:0 0 4px}
-#euWithdrawal input[type=text],#euWithdrawal input[type=email],#euWithdrawal textarea{width:100%;max-width:32em;box-sizing:border-box;padding:6px}
-#euWithdrawal fieldset{border:0;margin:0 0 14px;padding:0}
-#euWithdrawal fieldset label{display:block;margin:2px 0;font-weight:400}
-#euWithdrawal .euw-errors{border-left:4px solid #b00020;padding:6px 12px;margin:0 0 14px}
-#euWithdrawal table.euw-review th{text-align:left;vertical-align:top;padding:4px 16px 4px 0}
-#euWithdrawal table.euw-review td{vertical-align:top;padding:4px 0}
-#euWithdrawal .euw-submit{display:inline-block;background:#0b3d91;color:#fff;font-weight:700;font-size:1rem;padding:.5em 1.1em;border:0;border-radius:4px;cursor:pointer}
-#euWithdrawal .euw-submit:hover,#euWithdrawal .euw-submit:focus{background:#072a66;box-shadow:0 2px 6px rgba(0,0,0,.35)}
-#euWithdrawal .euw-secondary{display:inline-block;background:#fff;color:#0b3d91;border:2px solid #0b3d91;font-weight:700;font-size:1rem;padding:.4em 1em;border-radius:4px;cursor:pointer}
-#euWithdrawal .euw-secondary:hover,#euWithdrawal .euw-secondary:focus{box-shadow:0 2px 6px rgba(0,0,0,.35)}
-#euWithdrawal .euw-submit:focus-visible,#euWithdrawal .euw-secondary:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
-#euWithdrawal .euw-note{font-size:.95em;margin:14px 0}
-#euWithdrawal .euw-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-</style>
+<?php if (!EuWithdrawalCore::$cssInHead) { ?><style><?= EuWithdrawalCore::pageCss() ?></style><?php } ?>
 <div class="centerColumn" id="euWithdrawal">
     <h1 id="euWithdrawalHeading"><?= $euwE(EuWithdrawalCore::text('EU_WITHDRAWAL_PAGE_TITLE')) ?></h1>
 

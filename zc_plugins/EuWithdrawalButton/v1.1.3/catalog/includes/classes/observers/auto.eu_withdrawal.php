@@ -48,6 +48,7 @@ class zcObserverEuWithdrawal extends base
     public function __construct()
     {
         $this->attach($this, [
+            'NOTIFY_HTML_HEAD_END',
             'NOTIFY_FOOTER_AFTER_NAVSUPP',
             'NOTIFY_FOOTER_END',
             'NOTIFY_EMAIL_DETERMINING_EMAIL_FORMAT',
@@ -57,7 +58,9 @@ class zcObserverEuWithdrawal extends base
 
     public function update(&$class, $eventID, $p1 = null, &$p2 = null, &$p3 = null)
     {
-        if ($eventID === 'NOTIFY_FOOTER_AFTER_NAVSUPP') {
+        if ($eventID === 'NOTIFY_HTML_HEAD_END') {
+            $this->headCss();
+        } elseif ($eventID === 'NOTIFY_FOOTER_AFTER_NAVSUPP') {
             $this->render('footer');
         } elseif ($eventID === 'NOTIFY_FOOTER_END') {
             $this->render('end');
@@ -99,6 +102,21 @@ class zcObserverEuWithdrawal extends base
         }
     }
 
+    /**
+     * Our rules in the page's <head>, where a <style> element is valid:
+     * the withdrawal page's own on that page, the button's everywhere else.
+     */
+    protected function headCss(): void
+    {
+        global $current_page_base;
+        if (EuWithdrawalCore::$cssInHead || !EuWithdrawalCore::enabled() || !defined('FILENAME_EU_WITHDRAWAL')) {
+            return;
+        }
+        $onPage = (string)($current_page_base ?? '') === FILENAME_EU_WITHDRAWAL;
+        echo '<style>' . ($onPage ? EuWithdrawalCore::pageCss() : EuWithdrawalCore::buttonCss()) . '</style>' . "\n";
+        EuWithdrawalCore::$cssInHead = true;
+    }
+
     protected function render(string $where): void
     {
         if ($this->shown) {
@@ -135,6 +153,6 @@ class zcObserverEuWithdrawal extends base
 
         // On an order's page, the button opens the form with that order chosen.
         $href = zen_href_link(FILENAME_EU_WITHDRAWAL, $customerId > 0 && $orderId > 0 ? 'order_id=' . $orderId : '', 'SSL');
-        return EuWithdrawalCore::buttonHtml($href, EuWithdrawalCore::label('link', (string)($_SESSION['languages_code'] ?? 'en')), $where);
+        return EuWithdrawalCore::buttonHtml($href, EuWithdrawalCore::label('link', (string)($_SESSION['languages_code'] ?? 'en')), $where, !EuWithdrawalCore::$cssInHead);
     }
 }

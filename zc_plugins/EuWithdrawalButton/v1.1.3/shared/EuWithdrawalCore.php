@@ -529,22 +529,59 @@ class EuWithdrawalCore
      * ----------------------------------------------------------------- */
 
     /**
+     * True once the page's <head> carries our rules (NOTIFY_HTML_HEAD_END).
+     * A <style> element is only valid HTML there; the button and the page
+     * fall back to their own <style> on a template that never fires it.
+     *
+     * @var bool
+     */
+    public static $cssInHead = false;
+
+    /** The footer button's rules. */
+    public static function buttonCss(): string
+    {
+        return '.euw-wrap{text-align:center;margin:12px 0;clear:both}'
+            . '.euw-wrap.euw-end{padding:12px 0}'
+            . '.euw-btn{display:inline-block;background:#0b3d91;color:#fff !important;font-weight:700;padding:.5em 1.1em;border-radius:4px;text-decoration:none !important;line-height:1.4;font-size:1rem}'
+            . '.euw-btn:hover,.euw-btn:focus{background:#072a66;color:#fff !important;box-shadow:0 2px 6px rgba(0,0,0,.35)}'
+            . '.euw-btn:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}';
+    }
+
+    /**
+     * The withdrawal page's own rules. The textarea rule undoes templates that
+     * center every textarea (responsive_classic on Zen Cart 3.0.0).
+     */
+    public static function pageCss(): string
+    {
+        return '#euWithdrawal .euw-field{margin:0 0 14px}'
+            . '#euWithdrawal .euw-field label,#euWithdrawal .euw-legend{display:block;font-weight:700;margin:0 0 4px}'
+            . '#euWithdrawal input[type=text],#euWithdrawal input[type=email],#euWithdrawal textarea{width:100%;max-width:32em;box-sizing:border-box;padding:6px}'
+            . '#euWithdrawal fieldset{border:0;margin:0 0 14px;padding:0}'
+            . '#euWithdrawal fieldset label{display:block;margin:2px 0;font-weight:400}'
+            . '#euWithdrawal .euw-errors{border-left:4px solid #b00020;padding:6px 12px;margin:0 0 14px}'
+            . '#euWithdrawal table.euw-review th{text-align:left;vertical-align:top;padding:4px 16px 4px 0}'
+            . '#euWithdrawal table.euw-review td{vertical-align:top;padding:4px 0}'
+            . '#euWithdrawal .euw-submit{display:inline-block;background:#0b3d91;color:#fff;font-weight:700;font-size:1rem;padding:.5em 1.1em;border:0;border-radius:4px;cursor:pointer}'
+            . '#euWithdrawal .euw-submit:hover,#euWithdrawal .euw-submit:focus{background:#072a66;box-shadow:0 2px 6px rgba(0,0,0,.35)}'
+            . '#euWithdrawal .euw-secondary{display:inline-block;background:#fff;color:#0b3d91;border:2px solid #0b3d91;font-weight:700;font-size:1rem;padding:.4em 1em;border-radius:4px;cursor:pointer}'
+            . '#euWithdrawal .euw-secondary:hover,#euWithdrawal .euw-secondary:focus{box-shadow:0 2px 6px rgba(0,0,0,.35)}'
+            . '#euWithdrawal .euw-submit:focus-visible,#euWithdrawal .euw-secondary:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}'
+            . '#euWithdrawal .euw-note{font-size:.95em;margin:14px 0}'
+            . '#euWithdrawal .euw-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}'
+            . '#euWithdrawal textarea{display:block;margin-left:0;margin-right:0}';
+    }
+
+    /**
      * The button. $where is 'footer' (inside the footer, 2.1.0+) or 'end'
      * (before </body>, every version); the 'end' copy moves itself up under
      * the footer links when the page has them (1.5.8 and 2.0 templates).
      * White on #0b3d91 is 10.04:1, on the #072a66 hover 13.71:1 (AAA). Hover
      * deepens the shadow only; nothing moves.
      */
-    public static function buttonHtml(string $href, string $label, string $where): string
+    public static function buttonHtml(string $href, string $label, string $where, bool $withStyle = true): string
     {
         $where = $where === 'end' ? 'end' : 'footer';
-        $html = '<style>'
-            . '.euw-wrap{text-align:center;margin:12px 0;clear:both}'
-            . '.euw-wrap.euw-end{padding:12px 0}'
-            . '.euw-btn{display:inline-block;background:#0b3d91;color:#fff !important;font-weight:700;padding:.5em 1.1em;border-radius:4px;text-decoration:none !important;line-height:1.4;font-size:1rem}'
-            . '.euw-btn:hover,.euw-btn:focus{background:#072a66;color:#fff !important;box-shadow:0 2px 6px rgba(0,0,0,.35)}'
-            . '.euw-btn:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}'
-            . '</style>'
+        $html = ($withStyle ? '<style>' . self::buttonCss() . '</style>' : '')
             . '<div class="euw-wrap euw-' . $where . '" id="euw-withdrawal-' . $where . '">'
             . '<a class="euw-btn" href="' . $href . '">' . self::esc($label) . '</a>'
             . '</div>';
