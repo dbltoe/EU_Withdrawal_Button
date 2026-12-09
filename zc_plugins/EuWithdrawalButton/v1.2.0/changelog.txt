@@ -1,8 +1,9 @@
 EU Withdrawal Button -- changelog
 =================================
 
-Unreleased
-----------
+v1.2.0
+------
+Released 2026-12-09.
 
 - New: the button in a place of your own. Your template can fire
   NOTIFY_EU_WITHDRAWAL_BUTTON with a label to show the button wherever

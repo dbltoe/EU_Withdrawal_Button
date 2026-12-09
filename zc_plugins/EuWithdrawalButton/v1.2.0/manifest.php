@@ -88,7 +88,7 @@ $euwLinks = '<div style="margin:10px 0 0;padding:0 0 0 ' . $euwGap . '">'
     . '</div>';
 
 return [
-    'pluginVersion' => 'v1.1.3',
+    'pluginVersion' => 'v1.2.0',
     'pluginName' => 'EU Withdrawal Button',
     'pluginDescription' =>
         'The withdrawal function EU law requires of online stores from 19 June 2026 (Article 11a, Directive (EU) 2023/2673): '
