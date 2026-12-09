@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **New: the button in a place of your own.** Your template can fire `NOTIFY_EU_WITHDRAWAL_BUTTON` with a label to show the button wherever you want it. By default it takes the footer button's place; add `'shown' => false` to keep the footer button as well. See "The button somewhere else" in `docs/CUSTOMIZING.md`.
+- **Fixed: valid HTML.** The footer button and the withdrawal page each printed a `style` element inside the page body, which an HTML validator reports as an error. The rules now go in the page's `head`. A template that doesn't fire `NOTIFY_HTML_HEAD_END` gets them where they were.
+- **Fixed: the items box on the withdrawal form was centered** on templates that center every text area, such as responsive_classic on Zen Cart 3.0.0. It now lines up with the other fields.
+- Nothing changes in the settings or the database.
+
 ## [1.1.3] - 2026-12-02
 
 - **readme.html is replaced by README.md.** The ReadMe button in Plugin Manager opens it inside the admin, for superusers only, in its own window (`index.php?cmd=eu_withdrawal_button_readme`); it is no longer a public file under `zc_plugins/`. The same README.md is at the root of the download.
