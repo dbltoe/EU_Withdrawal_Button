@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2] - 2026-12-20
+
+- Tested on Zen Cart 2.0.2, 2.1.1 and 2.2.3, which are now in the manifest's list of supported versions.
+- The manifest now carries the plugin's Plugins Library ID, so Plugin Manager can show when a newer version is available.
+
+Upgrading: put the v1.2.2 folder beside the old one and click **Upgrade** in Admin > Modules > Plugin Manager. Your settings and every withdrawal statement are kept.
+
 ## [1.2.1] - 2026-12-15
 
 - **Fixed: the customer's note on their order said "true".** With *Show the Customer a Note on Their Order?* on, the line added to the order's history, which the customer sees on their order page, read "true" instead of "Withdrawal received on" and the date. The setting and the note's wording had the same name, and the setting's value won. The wording is now `EU_WITHDRAWAL_CUSTOMER_NOTE_TEXT`; if you translated the language file, rename that line in your copy.
@@ -55,6 +62,7 @@ First release.
 - The two legal labels, verbatim from the directive, for English, Dutch, Finnish, French, German, Italian and Spanish, chosen by language code. Other text falls back to English for a store language with no translation.
 - Preview Email definitions for both emails.
 
+[1.2.2]: https://github.com/dbltoe/EU_Withdrawal_Button/releases/tag/v1.2.2
 [1.2.1]: https://github.com/dbltoe/EU_Withdrawal_Button/releases/tag/v1.2.1
 [1.2.0]: https://github.com/dbltoe/EU_Withdrawal_Button/releases/tag/v1.2.0
 [1.1.3]: https://github.com/dbltoe/EU_Withdrawal_Button/releases/tag/v1.1.3

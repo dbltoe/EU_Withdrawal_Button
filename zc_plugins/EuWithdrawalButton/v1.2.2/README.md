@@ -1,6 +1,6 @@
 # EU Withdrawal Button
 
-Version 1.2.1 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by myZenCartZone.com (dbltoe)
+Version 1.2.2 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by myZenCartZone.com (dbltoe)
 
 The withdrawal button EU law requires of online stores from 19 June 2026 (Article 11a of the EU Consumer Rights Directive), for Zen Cart: an encapsulated plugin, with no core or template files changed.
 
@@ -37,7 +37,7 @@ The plugin does each of these. Guidance from consumer-law firms adds: no login r
 
 ## Installing
 
-1. Upload the `zc_plugins/EuWithdrawalButton` folder from this package into your store's `zc_plugins` folder, so you have `zc_plugins/EuWithdrawalButton/v1.2.1/manifest.php`.
+1. Upload the `zc_plugins/EuWithdrawalButton` folder from this package into your store's `zc_plugins` folder, so you have `zc_plugins/EuWithdrawalButton/v1.2.2/manifest.php`.
 2. In the admin, open **Modules > Plugin Manager**, select **EU Withdrawal Button** and click **Install**.
 3. Set **Store Time Zone** under **Configuration > EU Withdrawal Button** (for example `Europe/Berlin`). Hosting servers often run on UTC. The plugin's **Settings** button in Plugin Manager opens the same page.
 4. Look at your storefront: the button is in the footer. Try the page once with a real order of your own.
